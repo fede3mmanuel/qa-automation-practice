@@ -85,6 +85,7 @@ Scope: `.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])`
 ```
 npm install
 npx playwright test
+clear && npx playwright test tests/api/notes-api.spec.ts --reporter=line
 ```
 
 ## CI/CD
