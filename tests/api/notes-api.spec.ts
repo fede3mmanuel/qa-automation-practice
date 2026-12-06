@@ -4,7 +4,7 @@ test('POST request', async ({ request }) => {
   const token = process.env.API_TOKEN;
 
   if (!token) {
-    throw new Error('NOTES_API_TOKEN is not set. Add it to the .env file.');
+    throw new Error('API_TOKEN is not set. Add it to the .env file.');
   }
 
   const response = await request.post('https://practice.expandtesting.com/notes/api/notes', {
