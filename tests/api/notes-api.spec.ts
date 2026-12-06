@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('POST request', async ({ request }) => {
+test('Generate a new note', async ({ request }) => {
   const token = process.env.API_TOKEN;
 
   if (!token) {
