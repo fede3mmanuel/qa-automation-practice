@@ -91,7 +91,8 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
   const newfirstNoteId = notesAfterTheDeletion.data[0].id;
 
   // Assert that the new first note ID is different from the deleted note ID
-  expect(newfirstNoteId).not.toBe(noteIdToDelete);
+  const ids = notesAfterTheDeletion.data.map(note => note.id);
+  expect(ids).not.toContain(noteIdToDelete);
   console.log(`The first note ID was: ${noteIdToDelete}, the new first note ID is: ${newfirstNoteId}`);
   
 });
