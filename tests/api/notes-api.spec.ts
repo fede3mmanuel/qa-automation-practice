@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+var noteId: string;
+
 test('Generate a new note through a POST request', async ({ request }) => {
   const token = process.env.API_TOKEN;
 
@@ -13,20 +15,21 @@ test('Generate a new note through a POST request', async ({ request }) => {
     },
     data: {
         // The data you want to send in the request body
-        'title': 'My Note',
-        'description': 'This is the content of my note.',
+        'title': 'This is the note that will be created and deleted.',
+        'description': 'This is the temporal content of the note that will be created and deleted.',
         'category': 'Home'
     }
   });
 
   // Parse the response body as JSON and print it to the console
   const data = await response.json();
-  // console.log(data);
+  console.log(data);
 
   // Assert the response status and data
   expect(response.ok()).toBeTruthy();
   expect(response.status()).toBe(200);
   expect(data.success).toBe(true);
+  noteId = data.data.id; // Store the note ID for later use
 });
 
 test('Delete the first note through a DELETE request', async ({ request }) => {
