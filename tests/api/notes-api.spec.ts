@@ -72,11 +72,15 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
     }
   });
 
+  
   // Parse the response body as JSON and print it to the console
   const dataConfirmationToGetAllNotes = await responseConfirmationToGetAllNotes.json();
   // Get the new first note
-  const newfirstNoteId = data.data[0].id;
+  const newfirstNoteId = dataConfirmationToGetAllNotes.data[0].id;
+
   // Assert that the new first note ID is different from the deleted note ID
   expect(newfirstNoteId).not.toBe(firstNoteId);
+  console.log(`The first note ID was: ${firstNoteId}, the new first note ID is: ${newfirstNoteId}`);
+  
 });
 
