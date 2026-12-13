@@ -29,6 +29,8 @@ test('Generate a new note through a POST request', async ({ request }) => {
   expect(response.ok()).toBeTruthy();
   expect(response.status()).toBe(200);
   expect(data.success).toBe(true);
+  // Assert that the note ID is present in the response data
+  expect(data.data.id).toBeTruthy();
   noteId = data.data.id; // Store the note ID for later use
 });
 
