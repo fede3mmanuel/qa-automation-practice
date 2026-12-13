@@ -42,18 +42,6 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
     throw new Error('API_TOKEN is not set. Add it to the .env file.');
   }
 
-  // First, get the list of notes to find the ID of the first note
-  const notesPreviousTheDelete = await request.get('https://practice.expandtesting.com/notes/api/notes', {
-    headers: {
-      'x-auth-token': token
-    }
-  });
-
-  // Parse the response body as JSON and print it to the console
-  const data = await notesPreviousTheDelete.json();
-  // Get the first note from the response data and print it to the console
-  // console.log(data.data[0]);
-
   // Now, delete the first note using its ID
   const responseToDelete = await request.delete(`https://practice.expandtesting.com/notes/api/notes/${noteIdToDelete}`, {
     headers: {
