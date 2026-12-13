@@ -81,6 +81,7 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
   const notesAfterTheDeletion = await notesAfterTheDelete.json();
 
   // Assert the response status and data
+  expect(notesAfterTheDelete.status()).toBe(200);
   expect(notesAfterTheDeletion.status).toBe(200);
 
   // Get the new first note
