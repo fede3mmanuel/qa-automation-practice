@@ -68,7 +68,10 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
   // Assert the response status and data
   // expect(responseToDelete.ok()).toBeTruthy();
   // expect(response.status()).toBe(200);
-  expect(data.success).toBe(true);
+  const deletionData = await responseToDelete.json();
+
+  expect(responseToDelete.status()).toBe(200);
+  expect(deletionData.success).toBe(true);
 
   const notesAfterTheDelete = await request.get('https://practice.expandtesting.com/notes/api/notes', {
     headers: {
