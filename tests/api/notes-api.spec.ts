@@ -36,6 +36,7 @@ test('Generate a new note through a POST request', async ({ request }) => {
 
 test('Delete the first note through a DELETE request', async ({ request }) => {
   const token = process.env.API_TOKEN;
+  const noteIdToDelete = noteId;
 
   if (!token) {
     throw new Error('API_TOKEN is not set. Add it to the .env file.');
