@@ -46,6 +46,8 @@ test('Generate all the notes through a GET request', async ({ request }) => {
   const data = await response.json();
   // Get the first note from the response data and print it to the console
   console.log(data.data[0]);
+  // ID of the first note
+  const firstNoteId = data.data[0].id;
 
   // Assert the response status and data
   expect(response.ok()).toBeTruthy();
