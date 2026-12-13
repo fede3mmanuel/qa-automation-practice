@@ -1,8 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-var noteId: string;
-
-test('Generate a new note through a POST request', async ({ request }) => {
+test('Generate and delete a new note through a POST request', async ({ request }) => {
   const token = process.env.API_TOKEN;
 
   if (!token) {
@@ -31,16 +29,9 @@ test('Generate a new note through a POST request', async ({ request }) => {
   expect(data.success).toBe(true);
   // Assert that the note ID is present in the response data
   expect(data.data.id).toBeTruthy();
-  noteId = data.data.id; // Store the note ID for later use
-});
-
-test('Delete the first note through a DELETE request', async ({ request }) => {
-  const token = process.env.API_TOKEN;
-  const noteIdToDelete = noteId;
-
-  if (!token) {
-    throw new Error('API_TOKEN is not set. Add it to the .env file.');
-  }
+  
+  
+  const noteIdToDelete = data.data.id;
 
   // Now, delete the first note using its ID
   const responseToDelete = await request.delete(`https://practice.expandtesting.com/notes/api/notes/${noteIdToDelete}`, {
@@ -82,6 +73,6 @@ test('Delete the first note through a DELETE request', async ({ request }) => {
   const ids = notesAfterTheDeletion.data.map(note => note.id);
   expect(ids).not.toContain(noteIdToDelete);
   console.log(`The first note ID was: ${noteIdToDelete}, the new first note ID is: ${newfirstNoteId}`);
-  
 });
+
 
