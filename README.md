@@ -49,7 +49,7 @@ tests/
 ├── swag-labs-cart.spec.ts         # 3 cart and checkout tests
 ├── api/
 │   ├── notes-api.spec.ts          # Authenticated create/delete lifecycle
-│   └── reqres-api.spec.ts         # 3 JSONPlaceholder HTTP tests
+│   └── jsonplaceholder-api.spec.ts # 3 JSONPlaceholder HTTP tests
 ├── accessibility/
 │   ├── a11y.spec.ts               # 3 accessibility scans
 │   └── fixtures.ts                # Custom fixture and coverage collection
@@ -62,8 +62,6 @@ monocart-report/                   # Committed historical report snapshot
 playwright.config.ts
 package.json
 ```
-
-The API file is named `reqres-api.spec.ts` for historical reasons; its current requests target JSONPlaceholder.
 
 ## Environment Setup
 
@@ -199,6 +197,18 @@ A local scan verified on September 2, 2026 found a critical `select-name` violat
 - Cover PUT/PATCH, negative authentication and validation cases, and response-schema validation.
 - Continue improving test independence and cleanup behavior.
 - Expand the portfolio with SQL applied to QA as a separate learning exercise.
+
+## Version History
+
+The repository is tagged by learning phase, so the progress over time is visible without reading the full commit log:
+
+| Tag | Phase | What it added |
+|---|---|---|
+| [`v0.1-first-test`](https://github.com/fede3mmanuel/qa-automation-practice/tree/v0.1-first-test) | June 2026 | First raw Playwright tests against the SauceDemo login |
+| [`v0.2-page-objects`](https://github.com/fede3mmanuel/qa-automation-practice/tree/v0.2-page-objects) | June–July 2026 | `LoginPage` and `CartPage` extraction, refactors across the suite |
+| [`v0.3-api-tests`](https://github.com/fede3mmanuel/qa-automation-practice/tree/v0.3-api-tests) | July 2026 | First API tests, initially against Reqres and later retargeted to JSONPlaceholder |
+| [`v0.4-accessibility`](https://github.com/fede3mmanuel/qa-automation-practice/tree/v0.4-accessibility) | September 2026 | axe-core scans, coverage collection, Monocart reporting |
+| [`v0.5-auth-api-ci`](https://github.com/fede3mmanuel/qa-automation-practice/tree/v0.5-auth-api-ci) | December 2026 | Authenticated Notes API lifecycle, dotenv, token handling in CI |
 
 ## Scope
 
